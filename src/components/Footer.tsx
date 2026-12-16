@@ -2,7 +2,7 @@
 
 import { ArrowUp, ArrowUpRight, Mail, MapPin, Navigation, Phone } from "lucide-react";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { useSite } from "@/components/LiveContent";
 
 const conferenceLinks = [
@@ -179,6 +179,7 @@ const profileLinks = [
  * above it with a photo, a line about the developer and where to find them.
  */
 function Credit() {
+  const [photoFailed, setPhotoFailed] = useState(false);
   return (
     <span className="group/credit relative inline-block max-[560px]:static">
       <a
@@ -200,15 +201,22 @@ function Credit() {
         >
           <span className="block h-[3px] bg-[linear-gradient(90deg,var(--color-amber),var(--color-gold))]" aria-hidden="true" />
           <span className="flex items-center gap-3 px-4 pt-4">
-            {/* Served from the portfolio, so a new photo there shows here too. */}
-            <img
-              src="https://adarshg.dev/adarsh-small.webp"
-              alt=""
-              width={48}
-              height={48}
-              loading="lazy"
-              className="size-12 shrink-0 rounded-full border border-gold/50 bg-white/5 object-cover"
-            />
+            {/* The monogram sits under the photo and shows if the photo cannot load. The photo is served from the
+                portfolio, so a new one there shows here too. */}
+            <span className="relative grid size-12 shrink-0 place-items-center overflow-hidden rounded-full border border-gold/50 bg-white/5 font-heading text-[1.1rem] tracking-[0.04em] text-gold">
+              <span aria-hidden="true">AG</span>
+              {photoFailed ? null : (
+                <img
+                  src="https://adarshg.dev/adarsh-small.webp"
+                  alt=""
+                  width={48}
+                  height={48}
+                  loading="lazy"
+                  onError={() => setPhotoFailed(true)}
+                  className="absolute inset-0 size-full origin-[50%_38%] scale-[1.8] object-cover object-top"
+                />
+              )}
+            </span>
             <span className="min-w-0">
               <span className="block text-[0.95rem] leading-tight font-medium text-white">Adarsh Gupta</span>
               <span className="mt-0.5 block text-[0.74rem] leading-snug text-white/60">Software engineer · Bengaluru</span>
