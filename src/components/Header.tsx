@@ -123,7 +123,7 @@ export default function Header() {
 
       {/* Logos: the university, the conference, and the technical co-sponsor. */}
       <div className="border-b bg-white [view-transition-name:site-band] max-[1023px]:sticky max-[1023px]:top-0 max-[1023px]:z-40 print:static">
-        <div className="wrap grid h-[108px] grid-cols-[1fr_auto_1fr] items-center gap-4 max-[1023px]:flex max-[1023px]:h-[68px] max-[1023px]:justify-between">
+        <div className="wrap flex h-[108px] items-center justify-between gap-4 max-[1023px]:h-[68px]">
           <div className="flex items-center gap-4 justify-self-start max-[1023px]:gap-3">
             <a href="https://christuniversity.in/" target="_blank" rel="noopener">
               <img
