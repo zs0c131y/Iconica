@@ -15,6 +15,8 @@ const roleHeadings: Record<string, string> = {
   "Track Chair": "Track Chairs",
   Publicity: "Publicity Chairs",
   "Committee Member": "Committee Members",
+  "Technical Programme Committee": "Technical Programme Committee",
+  "Hospitality and Transport": "Hospitality and Transport",
 };
 
 // Grids for each kind of entry, from widest to narrowest screens.

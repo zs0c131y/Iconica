@@ -152,10 +152,11 @@ export function derive(content: Content) {
     bar: d.bar,
   }));
 
+  // A name listed twice in a committee (a row left behind after rows were pasted over) shows once, as first listed.
   const committees: Committee[] = COMMITTEES.map((names) => ({
     title: names[0],
     people: content.committee
-      .filter((r) => names.includes(r.committee))
+      .filter((r, i, all) => names.includes(r.committee) && all.findIndex((q) => q.name === r.name && names.includes(q.committee)) === i)
       .map((r) => ({ name: r.name, role: r.role, org: r.org, image: media(r.photo, "committee", "c_limit,w_480,f_auto,q_auto") })),
   }));
 
