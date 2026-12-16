@@ -63,14 +63,15 @@ function Photo({ person, className, fallbackClassName }: { person: Person; class
  * One person as a row: a small square photograph, the name, and a line of detail beneath it.
  * Without a photograph the initials are shown. `size="sm"` is for the long rosters.
  */
-export default function Portrait({ person, detail, size = "md" }: { person: Person; detail?: string; size?: "md" | "sm" }) {
+export default function Portrait({ person, detail, size = "md" }: { person: Person; detail?: string; size?: "lg" | "md" | "sm" }) {
   const line = detail ?? person.org;
+  const lg = size === "lg";
   return (
-    <li className="flex items-center gap-3.5">
-      <Photo person={person} className={size === "md" ? "size-14" : "size-11"} />
+    <li className={cn("flex items-center", lg ? "gap-4" : "gap-3.5")}>
+      <Photo person={person} className={lg ? "size-20 shrink-0" : size === "md" ? "size-14" : "size-11"} />
       <div className="min-w-0">
-        <p className="text-[0.95rem] leading-snug text-foreground">{person.name}</p>
-        {line ? <p className="mt-0.5 text-[0.82rem] leading-snug text-muted-foreground">{line}</p> : null}
+        <p className={cn("leading-snug text-foreground", lg ? "text-[1.05rem]" : "text-[0.95rem]")}>{person.name}</p>
+        {line ? <p className={cn("mt-0.5 leading-snug text-muted-foreground", lg ? "text-[0.88rem]" : "text-[0.82rem]")}>{line}</p> : null}
       </div>
     </li>
   );
