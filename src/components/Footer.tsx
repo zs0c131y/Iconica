@@ -213,7 +213,7 @@ function Credit() {
                   height={48}
                   loading="lazy"
                   onError={() => setPhotoFailed(true)}
-                  className="absolute inset-0 size-full origin-[50%_38%] scale-[1.8] object-cover object-top"
+                  className="absolute inset-0 size-full origin-[50%_30%] scale-[1.45] object-cover object-top"
                 />
               )}
             </span>
