@@ -281,7 +281,7 @@ export default function HomeBody({ lastEdition }: { lastEdition: string | null }
               Full organising committee <ArrowRight aria-hidden="true" />
             </Link>
           </div>
-          <div className="grid grid-cols-4 gap-3 max-[1199px]:grid-cols-2 max-[560px]:grid-cols-1">
+          <div className="grid grid-cols-4 gap-3 max-[1000px]:grid-cols-2 max-[560px]:grid-cols-1">
             {leaders.map((p) => (
               <Card key={p.name} className={cn(card, "lift py-5 text-base [--card-spacing:--spacing(5)]")}>
                 <CardContent>
