@@ -74,9 +74,9 @@ function Panel({ heading, children, actions }: { heading: string; children: Reac
 const LEADERS: { name: string; detail?: string; image?: string }[] = [
   { name: "Dr Fr Jose C C", detail: "Vice Chancellor, CHRIST (Deemed to be University)" },
   { name: "Dr Fr Viju P D", detail: "Pro-Vice Chancellor, CHRIST (Deemed to be University)" },
-  { name: "Dr Fr Jossy P George" },
   { name: "Dr Anil Joseph Pinto", detail: "Registrar, CHRIST (Deemed to be University)" },
   { name: "Dr Joseph T V" },
+  { name: "Dr Fr Jossy P George" },
 ];
 
 const checks = "mt-4 grid gap-2 text-[0.92rem] [&_li]:flex [&_li]:gap-2.5 [&_svg]:mt-1 [&_svg]:size-3.5 [&_svg]:shrink-0 [&_svg]:text-amber";
@@ -96,9 +96,9 @@ export default function HomeBody({ lastEdition }: { lastEdition: string | null }
 
   return (
     <>
-      {/* Banner: the campus photograph under a navy tint. */}
+      {/* Banner: the main auditorium seen from the stage at ICONICA 2026, under a navy tint. */}
       <section className="relative overflow-hidden border-b-[3px] border-amber bg-deep text-white">
-        <div className="kenburns absolute inset-0 bg-cover bg-[position:center_45%]" style={{ backgroundImage: `url(${media("/images/campus.jpg", "", "c_limit,w_2000,f_auto,q_auto")})` }} aria-hidden="true" />
+        <div className="kenburns absolute inset-0 bg-cover bg-[position:center_45%]" style={{ backgroundImage: `url(${media("iconica/2026/hero-auditorium", "", "c_limit,w_2400,f_auto,q_auto")})` }} aria-hidden="true" />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,19,48,0.92),rgba(8,19,48,0.72)_45%,rgba(8,19,48,0.4))] max-md:bg-none max-md:bg-deep/80" aria-hidden="true" />
         <div className="wrap relative grid items-center gap-10 pt-[clamp(56px,9vw,150px)] pb-[clamp(110px,13vw,190px)] min-[1001px]:grid-cols-[minmax(0,1fr)_auto]">
           <div>
@@ -462,12 +462,25 @@ function Featured({ photos, src }: { photos: Photo[]; src: (p: Photo, size: "thu
                   !mosaic && (shown.length === 1 ? "aspect-[16/9]" : "aspect-[4/3]"),
                 )}
               >
-                <Link href="/iconica-2026/" className="block size-full" aria-label={`${p.alt}. Open the ICONICA 2026 gallery`}>
+                <Link href="/iconica-2026/" className="relative block size-full" aria-label={`${p.alt}. Open the ICONICA 2026 gallery`}>
+                  {/* Upright photos are shown whole, over a blurred copy of themselves, rather than cropped to a band. */}
+                  {p.h > p.w ? (
+                    <img
+                      src={src(p, "thumb")}
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                      className="absolute inset-0 size-full scale-110 object-cover opacity-60 blur-xl"
+                    />
+                  ) : null}
                   <img
                     src={src(p, mosaic && i === 0 ? "large" : "thumb")}
                     alt={p.alt}
                     loading="lazy"
-                    className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    className={cn(
+                      "relative size-full transition-transform duration-700 ease-out group-hover:scale-[1.04]",
+                      p.h > p.w ? "object-contain" : "object-cover",
+                    )}
                   />
                   <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-[linear-gradient(0deg,rgba(8,19,48,0.85),transparent)] px-4 pt-10 pb-3 text-[0.8rem] leading-snug opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
                     {p.alt}

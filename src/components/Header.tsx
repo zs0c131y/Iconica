@@ -123,16 +123,27 @@ export default function Header() {
 
       {/* Logos: the university, the conference, and the technical co-sponsor. */}
       <div className="border-b bg-white [view-transition-name:site-band] max-[1023px]:sticky max-[1023px]:top-0 max-[1023px]:z-40 print:static">
-        <div className="wrap grid h-[108px] grid-cols-[1fr_auto_1fr] items-center gap-4 max-[1023px]:flex max-[1023px]:h-[68px] max-[1023px]:justify-between">
-          <a href="https://christuniversity.in/" target="_blank" rel="noopener" className="justify-self-start">
-            <img
-              src={media("/images/christ-logo.png")}
-              alt="CHRIST (Deemed to be University)"
-              width={202}
-              height={64}
-              className="h-16 w-auto transition-transform duration-300 hover:scale-[1.03] max-[1023px]:h-10"
-            />
-          </a>
+        <div className="wrap flex h-[108px] items-center justify-between gap-4 max-[1023px]:h-[68px]">
+          <div className="flex items-center gap-4 justify-self-start max-[1023px]:gap-3">
+            <a href="https://christuniversity.in/" target="_blank" rel="noopener">
+              <img
+                src={media("/images/christ-logo.png")}
+                alt="CHRIST (Deemed to be University)"
+                width={202}
+                height={64}
+                className="h-16 w-auto transition-transform duration-300 hover:scale-[1.03] max-[1023px]:h-10"
+              />
+            </a>
+            <a href="https://www.thws.de/en/" target="_blank" rel="noopener" className="border-l pl-4 max-[1023px]:pl-3 max-[640px]:hidden">
+              <img
+                src={media("/images/thws-logo-orange.png")}
+                alt="THWS, Technical University of Applied Sciences Würzburg-Schweinfurt"
+                width={112}
+                height={56}
+                className="h-14 w-auto transition-transform duration-300 hover:scale-[1.03] max-[1023px]:h-9"
+              />
+            </a>
+          </div>
           <Link href="/" className="flex flex-col items-center text-foreground no-underline max-[1023px]:mr-auto max-[1023px]:items-start max-[1023px]:border-l max-[1023px]:pl-3" aria-label="ICONICA 2027 home">
             <span className="font-heading text-[2.35rem] leading-none tracking-[0.14em] max-[1023px]:text-[1.2rem] max-[1023px]:font-medium max-[1023px]:tracking-[0.06em]">
               ICONICA <span className="text-amber">2027</span>
