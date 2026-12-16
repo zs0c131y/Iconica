@@ -91,6 +91,13 @@
     "photo": "dr-sudhakar-t.jpg"
   },
   {
+    "committee": "Organising Committee Chairs",
+    "role": "Technical Programme Committee",
+    "name": "Dr Arokia Paul Rajan R",
+    "org": "",
+    "photo": "dr-arokia-paul-rajan-r.jpg"
+  },
+  {
     "committee": "Technical Advisory Committee Chairs",
     "role": "Norway",
     "name": "Dr Vijander Singh",
@@ -218,21 +225,21 @@
   },
   {
     "committee": "Organising Committee Chairs",
-    "role": "Publication",
+    "role": "Track Chair",
     "name": "Dr Deepa V Jose",
     "org": "",
     "photo": "deepa-v-jose.jpg"
   },
   {
     "committee": "Organising Committee Chairs",
-    "role": "Publication",
+    "role": "Track Chair",
     "name": "Dr Kavitha R",
     "org": "",
     "photo": "kavitha-r.jpg"
   },
   {
     "committee": "Organising Committee Chairs",
-    "role": "Publication",
+    "role": "Committee Member",
     "name": "Dr Nisha Varghese",
     "org": "",
     "photo": "nisha-varghese.jpg"
@@ -253,21 +260,21 @@
   },
   {
     "committee": "Organising Committee Chairs",
-    "role": "Track Chair",
+    "role": "Committee Member",
     "name": "Dr Binayak Dutta",
     "org": "",
     "photo": "binayak-dutta.jpg"
   },
   {
     "committee": "Organising Committee Chairs",
-    "role": "Track Chair",
+    "role": "Committee Member",
     "name": "Dr Limna Das P",
     "org": "",
     "photo": "limna-das-p.jpg"
   },
   {
     "committee": "Organising Committee Chairs",
-    "role": "Track Chair",
+    "role": "Committee Member",
     "name": "Dr Meenakshi Malviya",
     "org": "",
     "photo": "meenakshi-malviya.jpg"
@@ -275,23 +282,16 @@
   {
     "committee": "Organising Committee Chairs",
     "role": "Track Chair",
-    "name": "Dr Neha Singhal",
+    "name": "Dr Smitha Vinod",
     "org": "",
-    "photo": "neha-singhal.jpg"
-  },
-  {
-    "committee": "Organising Committee Chairs",
-    "role": "Track Chair",
-    "name": "Dr Sreeja C S",
-    "org": "",
-    "photo": "sreeja-c-s.jpg"
+    "photo": "smitha-vinod.jpg"
   },
   {
     "committee": "Organising Committee Chairs",
     "role": "Publicity",
-    "name": "Dr Smitha Vinod",
+    "name": "Dr Syam Mohan E",
     "org": "",
-    "photo": "smitha-vinod.jpg"
+    "photo": "dr-syam-mohan-e.jpg"
   },
   {
     "committee": "Organising Committee Chairs",
@@ -309,17 +309,10 @@
   },
   {
     "committee": "Organising Committee Chairs",
-    "role": "Publicity",
+    "role": "Committee Member",
     "name": "Dr Vineetha K R",
     "org": "",
     "photo": "vineetha-k-r.jpg"
-  },
-  {
-    "committee": "Organising Committee Chairs",
-    "role": "Publicity",
-    "name": "Dr Syam Mohan E",
-    "org": "",
-    "photo": "dr-syam-mohan-e.jpg"
   },
   {
     "committee": "Organising Committee Chairs",
@@ -393,14 +386,14 @@
   },
   {
     "committee": "Organising Committee Chairs",
-    "role": "Committee Member",
+    "role": "Track Chair",
     "name": "Dr Manjunatha Hiremath",
     "org": "",
     "photo": "dr-manjunatha-hiremath.jpg"
   },
   {
     "committee": "Organising Committee Chairs",
-    "role": "Committee Member",
+    "role": "Track Chair",
     "name": "Dr Mohana Priya T",
     "org": "",
     "photo": "dr-mohana-priya-t.jpg"
@@ -414,7 +407,7 @@
   },
   {
     "committee": "Organising Committee Chairs",
-    "role": "Committee Member",
+    "role": "Track Chair",
     "name": "Dr New Begin M",
     "org": "",
     "photo": "dr-new-begin-m.jpg"
@@ -428,14 +421,7 @@
   },
   {
     "committee": "Organising Committee Chairs",
-    "role": "Committee Member",
-    "name": "Dr Praveen V P",
-    "org": "",
-    "photo": "dr-praveen-v-p.jpg"
-  },
-  {
-    "committee": "Organising Committee Chairs",
-    "role": "Committee Member",
+    "role": "Publication",
     "name": "Dr Resmi K R",
     "org": "",
     "photo": "dr-resmi-k-r.jpg"
@@ -456,14 +442,14 @@
   },
   {
     "committee": "Organising Committee Chairs",
-    "role": "Committee Member",
+    "role": "Track Chair",
     "name": "Dr Sangeetha G",
     "org": "",
     "photo": "dr-sangeetha-g.jpg"
   },
   {
     "committee": "Organising Committee Chairs",
-    "role": "Committee Member",
+    "role": "Finance Chair",
     "name": "Dr Saravanan K N",
     "org": "",
     "photo": "dr-saravanan-k-n.jpg"
@@ -484,7 +470,7 @@
   },
   {
     "committee": "Organising Committee Chairs",
-    "role": "Committee Member",
+    "role": "Track Chair",
     "name": "Dr Sridevi R",
     "org": "",
     "photo": "dr-sridevi-r.jpg"
@@ -512,7 +498,7 @@
   },
   {
     "committee": "Organising Committee Chairs",
-    "role": "Committee Member",
+    "role": "Track Chair",
     "name": "Dr Vijay Arputharaj J",
     "org": "",
     "photo": "dr-vijay-arputharaj-j.jpg"
