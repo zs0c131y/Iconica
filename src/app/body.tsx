@@ -462,12 +462,25 @@ function Featured({ photos, src }: { photos: Photo[]; src: (p: Photo, size: "thu
                   !mosaic && (shown.length === 1 ? "aspect-[16/9]" : "aspect-[4/3]"),
                 )}
               >
-                <Link href="/iconica-2026/" className="block size-full" aria-label={`${p.alt}. Open the ICONICA 2026 gallery`}>
+                <Link href="/iconica-2026/" className="relative block size-full" aria-label={`${p.alt}. Open the ICONICA 2026 gallery`}>
+                  {/* Upright photos are shown whole, over a blurred copy of themselves, rather than cropped to a band. */}
+                  {p.h > p.w ? (
+                    <img
+                      src={src(p, "thumb")}
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                      className="absolute inset-0 size-full scale-110 object-cover opacity-60 blur-xl"
+                    />
+                  ) : null}
                   <img
                     src={src(p, mosaic && i === 0 ? "large" : "thumb")}
                     alt={p.alt}
                     loading="lazy"
-                    className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    className={cn(
+                      "relative size-full transition-transform duration-700 ease-out group-hover:scale-[1.04]",
+                      p.h > p.w ? "object-contain" : "object-cover",
+                    )}
                   />
                   <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-[linear-gradient(0deg,rgba(8,19,48,0.85),transparent)] px-4 pt-10 pb-3 text-[0.8rem] leading-snug opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
                     {p.alt}
