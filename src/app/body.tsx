@@ -69,13 +69,14 @@ function Panel({ heading, children, actions }: { heading: string; children: Reac
 
 /**
  * The people shown first under "Conference leadership", in order, then the rest of the conference
- * leadership from the sheet. `detail` and `image` replace what the sheet says, for this row only.
+ * leadership from the sheet. `detail` and `image` replace what the sheet says, for this row only;
+ * `noRole` leaves out the sheet's role and shows only the organisation.
  */
-const LEADERS: { name: string; detail?: string; image?: string }[] = [
+const LEADERS: { name: string; detail?: string; image?: string; noRole?: boolean }[] = [
   { name: "Dr Fr Jose C C", detail: "Vice Chancellor, CHRIST (Deemed to be University)" },
   { name: "Dr Fr Viju P D", detail: "Pro-Vice Chancellor, CHRIST (Deemed to be University)" },
   { name: "Dr Anil Joseph Pinto", detail: "Registrar, CHRIST (Deemed to be University)" },
-  { name: "Dr Joseph T V" },
+  { name: "Dr Joseph T V", noRole: true },
   { name: "Dr Fr Jossy P George" },
 ];
 
@@ -86,9 +87,9 @@ export default function HomeBody({ lastEdition }: { lastEdition: string | null }
   const { committees, conference, dateOf, featuredPhotos, industryPartners, media, partnerList, photoSrc, tracks } = useSite();
   const everyone = committees.flatMap((c) => c.people);
   const leaders = [
-    ...LEADERS.flatMap(({ name, detail, image }) => {
+    ...LEADERS.flatMap(({ name, detail, image, noRole }) => {
       const p = everyone.find((q) => q.name === name);
-      return p ? [{ ...p, image: image ? media(image, "", "c_limit,w_480,f_auto,q_auto") : p.image, detail: detail ?? [p.role, p.org].filter(Boolean).join(", ") }] : [];
+      return p ? [{ ...p, image: image ? media(image, "", "c_limit,w_480,f_auto,q_auto") : p.image, detail: detail ?? [noRole ? "" : p.role, p.org].filter(Boolean).join(", ") }] : [];
     }),
     ...committees[1].people.filter((p) => !LEADERS.some((l) => l.name === p.name)).map((p) => ({ ...p, detail: [p.role, p.org].filter(Boolean).join(", ") })),
   ];
