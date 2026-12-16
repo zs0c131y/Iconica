@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUp, Mail, MapPin, Navigation, Phone } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Mail, MapPin, Navigation, Phone } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { useSite } from "@/components/LiveContent";
@@ -152,20 +152,11 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10 bg-black/15">
-        <div className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-5 text-[0.78rem] text-white/50">
+        <div className="wrap relative flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-5 text-[0.78rem] text-white/50">
           <p>© 2027 ICONICA · CHRIST (Deemed to be University), Bengaluru</p>
           <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
             <p>
-              Designed and developed by{" "}
-              <a
-                href="https://adarshg.dev"
-                target="_blank"
-                rel="noopener"
-                className="font-medium text-white/85 no-underline! decoration-gold decoration-1 underline-offset-[3px] transition-colors hover:text-white hover:underline! focus-visible:text-white focus-visible:underline!"
-              >
-                Adarsh Gupta
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
+              Designed and developed by <Credit />
             </p>
             <a href="#top" className="group inline-flex items-center gap-1.5 text-white/85 transition-colors hover:text-gold">
               Back to top <ArrowUp className="size-3.5 transition-transform group-hover:-translate-y-0.5" aria-hidden="true" />
@@ -174,5 +165,74 @@ export default function Footer() {
         </div>
       </div>
     </footer>
+  );
+}
+
+const profileLinks = [
+  ["Portfolio", "https://adarshg.dev"],
+  ["GitHub", "https://github.com/zs0c131y"],
+  ["LinkedIn", "https://linkedin.com/in/adarshagupta"],
+] as const;
+
+/**
+ * The site's credit: the name links to the portfolio, and hovering or focusing it opens a small profile card
+ * above it with a line about the developer and where to find them.
+ */
+function Credit() {
+  return (
+    <span className="group/credit relative inline-block max-[560px]:static">
+      <a
+        href="https://adarshg.dev"
+        target="_blank"
+        rel="noopener"
+        aria-describedby="credit-card"
+        className="font-medium text-white/85 no-underline! decoration-gold decoration-1 underline-offset-[3px] transition-colors group-hover/credit:text-white group-hover/credit:underline! focus-visible:text-white focus-visible:underline!"
+      >
+        Adarsh Gupta
+        <span className="sr-only"> (opens in a new tab)</span>
+      </a>
+      {/* pb-3 bridges the gap to the name, so the pointer can move onto the card without it closing. */}
+      <span className="invisible absolute right-0 bottom-full z-50 pb-3 opacity-0 transition-[opacity,translate,visibility] duration-200 ease-out translate-y-1 group-hover/credit:visible group-hover/credit:translate-y-0 group-hover/credit:opacity-100 group-focus-within/credit:visible group-focus-within/credit:translate-y-0 group-focus-within/credit:opacity-100 max-[560px]:inset-x-4 max-[560px]:bottom-[calc(100%-1.25rem)]">
+        <span
+          id="credit-card"
+          role="tooltip"
+          className="block w-[23.5rem] overflow-hidden max-[560px]:w-full rounded-xl border border-white/15 bg-[#10204a] text-left shadow-[0_24px_48px_-20px_rgba(0,0,0,0.65)]"
+        >
+          <span className="block h-[3px] bg-[linear-gradient(90deg,var(--color-amber),var(--color-gold))]" aria-hidden="true" />
+          <span className="flex items-center gap-3 px-4 pt-4">
+            <span className="grid size-11 shrink-0 place-items-center rounded-full border border-gold/40 bg-white/5 font-heading text-[1.05rem] tracking-[0.04em] text-gold" aria-hidden="true">
+              AG
+            </span>
+            <span className="min-w-0">
+              <span className="block text-[0.95rem] leading-tight font-medium text-white">Adarsh Gupta</span>
+              <span className="mt-0.5 block text-[0.74rem] leading-snug text-white/60">Software engineer · Bengaluru</span>
+            </span>
+          </span>
+          <span className="block px-4 pt-3 text-[0.78rem] leading-relaxed text-white/75">
+            MCA student at CHRIST and full-stack engineer. Designed and built this website.
+          </span>
+          <span className="mt-3.5 flex flex-wrap gap-1.5 border-t border-white/10 px-4 py-3">
+            {profileLinks.map(([label, href]) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener"
+                className="inline-flex items-center gap-1 rounded-full border border-white/15 px-2.5 py-1 text-[0.72rem] text-white/85 no-underline transition-colors hover:border-gold hover:text-gold focus-visible:border-gold focus-visible:text-gold"
+              >
+                {label} <ArrowUpRight className="size-3" aria-hidden="true" />
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            ))}
+            <a
+              href="mailto:hi@adarshg.dev"
+              className="inline-flex items-center gap-1 rounded-full border border-white/15 px-2.5 py-1 text-[0.72rem] text-white/85 no-underline transition-colors hover:border-gold hover:text-gold focus-visible:border-gold focus-visible:text-gold"
+            >
+              <Mail className="size-3" aria-hidden="true" /> Email
+            </a>
+          </span>
+        </span>
+      </span>
+    </span>
   );
 }
