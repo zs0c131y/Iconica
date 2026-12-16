@@ -176,7 +176,7 @@ const profileLinks = [
 
 /**
  * The site's credit: the name links to the portfolio, and hovering or focusing it opens a small profile card
- * above it with a line about the developer and where to find them.
+ * above it with a photo, a line about the developer and where to find them.
  */
 function Credit() {
   return (
@@ -200,9 +200,15 @@ function Credit() {
         >
           <span className="block h-[3px] bg-[linear-gradient(90deg,var(--color-amber),var(--color-gold))]" aria-hidden="true" />
           <span className="flex items-center gap-3 px-4 pt-4">
-            <span className="grid size-11 shrink-0 place-items-center rounded-full border border-gold/40 bg-white/5 font-heading text-[1.05rem] tracking-[0.04em] text-gold" aria-hidden="true">
-              AG
-            </span>
+            {/* Served from the portfolio, so a new photo there shows here too. */}
+            <img
+              src="https://adarshg.dev/adarsh-small.webp"
+              alt=""
+              width={48}
+              height={48}
+              loading="lazy"
+              className="size-12 shrink-0 rounded-full border border-gold/50 bg-white/5 object-cover"
+            />
             <span className="min-w-0">
               <span className="block text-[0.95rem] leading-tight font-medium text-white">Adarsh Gupta</span>
               <span className="mt-0.5 block text-[0.74rem] leading-snug text-white/60">Software engineer · Bengaluru</span>
