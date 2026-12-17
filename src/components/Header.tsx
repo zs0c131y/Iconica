@@ -152,10 +152,23 @@ export default function Header() {
               Next-Gen Intelligent Computing and Applications
             </span>
           </Link>
-          <Link href="/ieee/" className="flex flex-col items-end gap-1.5 justify-self-end no-underline max-[1023px]:hidden">
-            <span className="text-[0.62rem] font-medium tracking-[0.12em] text-brass uppercase">Technical co-sponsor</span>
-            <img src={media("/images/ieee-logo.svg")} alt="IEEE" width={92} height={52} className="h-[52px] w-auto" />
-          </Link>
+          <div className="flex flex-col items-end gap-1.5 max-[1023px]:hidden">
+            <span className="text-[0.62rem] font-medium tracking-[0.12em] text-brass uppercase">Technical co-sponsors</span>
+            <div className="flex items-center gap-4">
+              <Link href="/ieee/" className="no-underline">
+                <img src={media("/images/ieee-logo.svg")} alt="IEEE" width={92} height={52} className="h-[52px] w-auto" />
+              </Link>
+              <Link href="/ieee-cis/" className="border-l pl-4 no-underline">
+                <img
+                  src={media("/images/ieee-cis-logo.png")}
+                  alt="IEEE Computational Intelligence Society"
+                  width={128}
+                  height={50}
+                  className="h-[50px] w-auto"
+                />
+              </Link>
+            </div>
+          </div>
 
           <div className="flex items-center gap-2 min-[1024px]:hidden">
             <Button asChild variant="gold" size="cta" className="h-9 px-3.5 no-underline max-[520px]:hidden">
