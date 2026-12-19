@@ -106,7 +106,8 @@ export default function CommitteePageBody() {
       </Section>
 
       <Section id="leadership" heading="Conference Leadership">
-        <Group className={grid.cards4}>
+        {/* Four people sit in a row of four; five or more use the patrons' row of five, so no card sits alone. */}
+        <Group className={leadership.people.length >= 5 ? grid.cards5 : grid.cards4}>
           {leadership.people.map((p) => (
             <PersonCard key={p.name} person={p} label={p.role} />
           ))}
