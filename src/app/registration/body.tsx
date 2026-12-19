@@ -4,26 +4,18 @@ import Link from "next/link";
 import { btn, DataTable, Ext, Page, s, Title } from "@/components/blocks";
 import { useSite } from "@/components/LiveContent";
 
-// Fees, payment details and the refund policy come from the Fees tab and Settings in the sheet.
-// Fees appear only once Settings › registration.open is Yes; until then every fee reads "To be announced".
-const TBA = "To be announced";
+// Fees are hard-coded below for now; payment details and the refund policy still come from Settings in the sheet.
 const inr = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
-const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
-/** A fee, with the early-bird fee beneath it when there is one. */
-function fee(open: boolean, amount: number | null, early: number | null, until: string, money: Intl.NumberFormat) {
-  if (!open || amount === null) return TBA;
-  if (early === null) return money.format(amount);
-  return (
-    <>
-      {money.format(amount)}
-      <span className="block text-[0.8rem] text-muted-foreground">
-        {money.format(early)} early bird{until ? ` until ${day(until)}` : ""}
-      </span>
-    </>
-  );
-}
+/** Registration fees for ICONICA 2027. INR fees marked gst have GST added on top. */
+const FEES: { category: string; inr: number; gst: boolean; usd: number }[] = [
+  { category: "IEEE Student Member", inr: 7000, gst: true, usd: 150 },
+  { category: "Non-IEEE Student", inr: 8000, gst: true, usd: 200 },
+  { category: "IEEE Professional Member", inr: 7500, gst: true, usd: 250 },
+  { category: "Non-IEEE Professional", inr: 8500, gst: true, usd: 300 },
+  { category: "Participant / Attendee (no paper)", inr: 2000, gst: false, usd: 100 },
+];
 
 /** The page itself, kept up to date from the sheet while it is open. */
 export default function RegistrationBody() {
@@ -35,7 +27,7 @@ export default function RegistrationBody() {
       b="and Fee"
       section="authors"
       path="/registration/"
-      intro="Registration categories, fee structure and payment instructions for the 2027 edition will be published here when confirmed by the organisers."
+      intro="Registration categories, fees and payment instructions for ICONICA 2027."
     >
       <p>
         Authors whose papers are accepted should follow the registration instructions and deadlines announced by
@@ -45,25 +37,10 @@ export default function RegistrationBody() {
       <Title a="Registration" b="Fee Structure" />
       <DataTable
         head={["Registration category", "Indian delegates (INR)", "International delegates (USD)"]}
-        rows={registration.fees.map((f) => {
-          const tba = !registration.open || f.inr === null;
-          return {
-            key: f.category,
-            cells: [
-              f.includes ? (
-                <>
-                  {f.category}
-                  <span className="block text-[0.8rem] text-muted-foreground">{f.includes}</span>
-                </>
-              ) : (
-                f.category
-              ),
-              fee(registration.open, f.inr, f.earlyInr, f.earlyUntil, inr),
-              fee(registration.open, f.usd, f.earlyUsd, f.earlyUntil, usd),
-            ],
-            className: ["", tba ? s.tba : "", !registration.open || f.usd === null ? s.tba : ""],
-          };
-        })}
+        rows={FEES.map((f) => ({
+          key: f.category,
+          cells: [f.category, `${inr.format(f.inr)}${f.gst ? " + GST" : ""}`, usd.format(f.usd)],
+        }))}
       />
       {registration.open && registration.link ? (
         <p className={s.btns}>
@@ -102,9 +79,8 @@ export default function RegistrationBody() {
       </ul>
       <h3 className={s.sub}>IEEE membership</h3>
       <p>
-        If a discounted IEEE-member registration category is offered for ICONICA 2027, registrants may be asked to
-        provide valid membership details or proof. Eligibility and any discount will be defined in the official fee
-        schedule. <Ext href="https://www.ieee.org/">Visit the IEEE website</Ext>
+        The IEEE Student Member and IEEE Professional Member categories need valid IEEE membership. Registrants may
+        be asked for their membership number or proof of membership. <Ext href="https://www.ieee.org/">Visit the IEEE website</Ext>
       </p>
       <h3 className={s.sub}>Refunds, cancellations and accommodation</h3>
       <p className="whitespace-pre-line">
