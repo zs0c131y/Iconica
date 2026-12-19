@@ -94,8 +94,8 @@ export default function Footer() {
             </a>
             <a href={csInstagram} target="_blank" rel="noopener" className={socialButton}>
               <InstagramMark />
-              Follow on Instagram
-              <span className="sr-only"> the Department of Computer Science (opens in a new tab)</span>
+              Follow Department of Computer Science
+              <span className="sr-only"> on Instagram (opens in a new tab)</span>
             </a>
           </div>
         </div>
