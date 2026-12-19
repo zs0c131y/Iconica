@@ -30,10 +30,11 @@ function Heading({ children }: { children: ReactNode }) {
   );
 }
 
-/** The Department of Computer Science's LinkedIn page, shown beside the Centre for AI's. */
+/** The Department of Computer Science's LinkedIn and Instagram pages, shown beside the Centre for AI's. */
 const csLinkedIn = "https://www.linkedin.com/in/christ-university-computer-science-cucs-958aaa299";
+const csInstagram = "https://www.instagram.com/computer_science_bangalore/";
 
-const linkedInButton =
+const socialButton =
   "inline-flex items-center gap-2.5 rounded-lg border border-white/15 px-3.5 py-2 text-[0.8rem] font-medium text-white/85 transition-colors hover:border-gold/60 hover:text-gold";
 
 const linkList = "grid gap-2.5 [&_a]:transition-colors";
@@ -43,6 +44,17 @@ function LinkedInMark() {
   return (
     <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden="true">
       <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z" />
+    </svg>
+  );
+}
+
+/** The Instagram mark, drawn inline. */
+function InstagramMark() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+      <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+      <circle cx="12" cy="12" r="4.25" />
+      <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" stroke="none" />
     </svg>
   );
 }
@@ -70,15 +82,20 @@ export default function Footer() {
             {conference.organisers}, CHRIST (Deemed to be University), Bengaluru.
           </p>
           <div className="mt-5 flex flex-wrap gap-2.5">
-            <a href={conference.linkedin} target="_blank" rel="noopener" className={linkedInButton}>
+            <a href={conference.linkedin} target="_blank" rel="noopener" className={socialButton}>
               <LinkedInMark />
               Follow the Centre for AI
               <span className="sr-only"> on LinkedIn (opens in a new tab)</span>
             </a>
-            <a href={csLinkedIn} target="_blank" rel="noopener" className={linkedInButton}>
+            <a href={csLinkedIn} target="_blank" rel="noopener" className={socialButton}>
               <LinkedInMark />
-              Follow Computer Science
+              Follow Department of Computer Science
               <span className="sr-only"> on LinkedIn (opens in a new tab)</span>
+            </a>
+            <a href={csInstagram} target="_blank" rel="noopener" className={socialButton}>
+              <InstagramMark />
+              Follow on Instagram
+              <span className="sr-only"> the Department of Computer Science (opens in a new tab)</span>
             </a>
           </div>
         </div>
