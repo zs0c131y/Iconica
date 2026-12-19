@@ -30,6 +30,12 @@ function Heading({ children }: { children: ReactNode }) {
   );
 }
 
+/** The Department of Computer Science's LinkedIn page, shown beside the Centre for AI's. */
+const csLinkedIn = "https://www.linkedin.com/in/christ-university-computer-science-cucs-958aaa299";
+
+const linkedInButton =
+  "inline-flex items-center gap-2.5 rounded-lg border border-white/15 px-3.5 py-2 text-[0.8rem] font-medium text-white/85 transition-colors hover:border-gold/60 hover:text-gold";
+
 const linkList = "grid gap-2.5 [&_a]:transition-colors";
 
 /** The LinkedIn mark, drawn inline (the icon set carries no brand marks). */
@@ -63,16 +69,18 @@ export default function Footer() {
           <p className="mt-5 max-w-[24em]">
             {conference.organisers}, CHRIST (Deemed to be University), Bengaluru.
           </p>
-          <a
-            href={conference.linkedin}
-            target="_blank"
-            rel="noopener"
-            className="mt-5 inline-flex items-center gap-2.5 rounded-lg border border-white/15 px-3.5 py-2 text-[0.8rem] font-medium text-white/85 transition-colors hover:border-gold/60 hover:text-gold"
-          >
-            <LinkedInMark />
-            Follow the Centre for AI
-            <span className="sr-only"> on LinkedIn (opens in a new tab)</span>
-          </a>
+          <div className="mt-5 flex flex-wrap gap-2.5">
+            <a href={conference.linkedin} target="_blank" rel="noopener" className={linkedInButton}>
+              <LinkedInMark />
+              Follow the Centre for AI
+              <span className="sr-only"> on LinkedIn (opens in a new tab)</span>
+            </a>
+            <a href={csLinkedIn} target="_blank" rel="noopener" className={linkedInButton}>
+              <LinkedInMark />
+              Follow Computer Science
+              <span className="sr-only"> on LinkedIn (opens in a new tab)</span>
+            </a>
+          </div>
         </div>
 
         <nav aria-label="Conference">
