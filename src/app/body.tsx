@@ -81,7 +81,7 @@ const LEADERS: { name: string; detail?: string; image?: string }[] = [
 ];
 
 /** People shown last under "Conference leadership", in order, from anywhere in the committee sheet. */
-const LEADERS_LAST: { name: string; detail?: string }[] = [{ name: "Dr Rajesh Kanna R", detail: "Organising Chair" }];
+const LEADERS_LAST: { name: string; detail?: string }[] = [{ name: "Dr Rajesh Kanna R", detail: "Associate Professor, Department of Computer Science" }];
 
 const checks = "mt-4 grid gap-2 text-[0.92rem] [&_li]:flex [&_li]:gap-2.5 [&_svg]:mt-1 [&_svg]:size-3.5 [&_svg]:shrink-0 [&_svg]:text-amber";
 
