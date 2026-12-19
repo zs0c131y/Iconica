@@ -253,17 +253,24 @@
   },
   {
     "committee": "Organising Committee Chairs",
-    "role": "Finance Chair",
+    "role": "Pre Conference Workshop",
+    "name": "Dr Nismon Rio R",
+    "org": "",
+    "photo": "dr-nismon-rio-r.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Pre Conference Workshop",
     "name": "Dr Sudhakar T",
     "org": "",
     "photo": "dr-sudhakar-t.jpg"
   },
   {
     "committee": "Organising Committee Chairs",
-    "role": "Finance Chair",
-    "name": "Dr Saravanan K N",
-    "org": "",
-    "photo": "dr-saravanan-k-n.jpg"
+    "role": "Pre Conference Workshop",
+    "name": "Dr Nisha Varghese",
+    "org": "`",
+    "photo": "nisha-varghese.jpg"
   },
   {
     "committee": "Organising Committee Chairs",
@@ -338,9 +345,9 @@
   {
     "committee": "Organising Committee Chairs",
     "role": "Culturals",
-    "name": "Dr Nisha Varghese",
+    "name": "Ms Limna Das P",
     "org": "",
-    "photo": "nisha-varghese.jpg"
+    "photo": "limna-das-p.jpg"
   },
   {
     "committee": "Organising Committee Chairs",
@@ -376,6 +383,13 @@
     "name": "Dr Smera C",
     "org": "",
     "photo": "dr-smera-c.jpg"
+  },
+  {
+    "committee": "Organising Committee Chairs",
+    "role": "Hospitality and Transport",
+    "name": "Dr Logeshwaran J",
+    "org": "",
+    "photo": "dr-logeshwaran-j.jpg"
   },
   {
     "committee": "Organising Committee Chairs",
@@ -422,20 +436,6 @@
   {
     "committee": "Organising Committee Chairs",
     "role": "Committee Member",
-    "name": "Dr Limna Das P",
-    "org": "",
-    "photo": "limna-das-p.jpg"
-  },
-  {
-    "committee": "Organising Committee Chairs",
-    "role": "Committee Member",
-    "name": "Dr Logeshwaran J",
-    "org": "",
-    "photo": "dr-logeshwaran-j.jpg"
-  },
-  {
-    "committee": "Organising Committee Chairs",
-    "role": "Committee Member",
     "name": "Dr Manasa N Kulkarni",
     "org": "",
     "photo": "dr-manasa-n-kulkarni.jpg"
@@ -453,13 +453,6 @@
     "name": "Dr Neha Prerna Tigga",
     "org": "",
     "photo": "dr-neha-prerna-tigga.jpg"
-  },
-  {
-    "committee": "Organising Committee Chairs",
-    "role": "Committee Member",
-    "name": "Dr Nismon Rio R",
-    "org": "",
-    "photo": "dr-nismon-rio-r.jpg"
   },
   {
     "committee": "Organising Committee Chairs",

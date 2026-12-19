@@ -1,7 +1,6 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { FEES } from "@/content/fees";
-import { conference, setting, tracks } from "@/content/site";
+import { conference, registration, setting, tracks } from "@/content/site";
 import { abs, jsonLd, shareImage, siteDescription } from "@/lib/seo";
 import HomeBody from "./body";
 
@@ -32,22 +31,28 @@ const eventData = {
       addressCountry: "IN",
     },
   },
-  // One offer per registration category and currency. Indian fees are before GST.
-  offers: FEES.flatMap((f) =>
+  // One offer per registration category and currency, from the Fees tab in the sheet. Fees are before GST.
+  offers: registration.fees.flatMap((f) =>
     (
       [
-        ["INR", f.inr, !f.gst],
-        ["USD", f.usd, true],
+        ["INR", f.inr, "Indian delegates"],
+        ["USD", f.usd, "international delegates"],
       ] as const
-    ).map(([currency, price, taxIncluded]) => ({
-      "@type": "Offer",
-      name: `${f.category} (${currency === "INR" ? "Indian delegates" : "international delegates"})`,
-      category: f.category,
-      url: abs("/registration/"),
-      price,
-      priceCurrency: currency,
-      priceSpecification: { "@type": "PriceSpecification", price, priceCurrency: currency, valueAddedTaxIncluded: taxIncluded },
-    })),
+    ).flatMap(([currency, price, who]) =>
+      price === null
+        ? []
+        : [
+            {
+              "@type": "Offer",
+              name: `${f.category} (${who})`,
+              category: f.category,
+              url: abs("/registration/"),
+              price,
+              priceCurrency: currency,
+              priceSpecification: { "@type": "PriceSpecification", price, priceCurrency: currency, valueAddedTaxIncluded: false },
+            },
+          ],
+    ),
   ),
   organizer: {
     "@type": "Organization",

@@ -3,11 +3,28 @@
 import Link from "next/link";
 import { btn, DataTable, Ext, Page, s, Title } from "@/components/blocks";
 import { useSite } from "@/components/LiveContent";
-import { FEES } from "@/content/fees";
 
-// Fees are hard-coded in src/content/fees.ts for now; payment details and the refund policy still come from Settings in the sheet.
+// Fees come from the Fees tab in the sheet; payment details and the refund policy from Settings.
+// A fee left blank in the sheet reads "To be announced". Settings › registration.open only decides
+// whether the Register button shows.
+const TBA = "To be announced";
 const inr = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+
+/** A fee, with the early-bird fee beneath it when there is one. */
+function fee(amount: number | null, early: number | null, until: string, money: Intl.NumberFormat) {
+  if (amount === null) return TBA;
+  if (early === null) return money.format(amount);
+  return (
+    <>
+      {money.format(amount)}
+      <span className="block text-[0.8rem] text-muted-foreground">
+        {money.format(early)} early bird{until ? ` until ${day(until)}` : ""}
+      </span>
+    </>
+  );
+}
 
 /** The page itself, kept up to date from the sheet while it is open. */
 export default function RegistrationBody() {
@@ -29,11 +46,24 @@ export default function RegistrationBody() {
       <Title a="Registration" b="Fee Structure" />
       <DataTable
         head={["Registration category", "Indian delegates (INR)", "International delegates (USD)"]}
-        rows={FEES.map((f) => ({
+        rows={registration.fees.map((f) => ({
           key: f.category,
-          cells: [f.category, `${inr.format(f.inr)}${f.gst ? " + GST" : ""}`, usd.format(f.usd)],
+          cells: [
+            f.includes ? (
+              <>
+                {f.category}
+                <span className="block text-[0.8rem] text-muted-foreground">{f.includes}</span>
+              </>
+            ) : (
+              f.category
+            ),
+            fee(f.inr, f.earlyInr, f.earlyUntil, inr),
+            fee(f.usd, f.earlyUsd, f.earlyUntil, usd),
+          ],
+          className: ["", f.inr === null ? s.tba : "", f.usd === null ? s.tba : ""],
         }))}
       />
+      <p className="mt-3 text-[0.85rem] text-muted-foreground">Prices are exclusive of GST.</p>
       {registration.open && registration.link ? (
         <p className={s.btns}>
           <a className={btn.primary} href={registration.link} target="_blank" rel="noopener">

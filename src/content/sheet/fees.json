@@ -1,8 +1,8 @@
 [
   {
     "category": "IEEE Student Member",
-    "inr": null,
-    "usd": null,
+    "inr": 7000,
+    "usd": 150,
     "earlyInr": null,
     "earlyUsd": null,
     "earlyUntil": "",
@@ -10,8 +10,8 @@
   },
   {
     "category": "Non-IEEE Student",
-    "inr": null,
-    "usd": null,
+    "inr": 8000,
+    "usd": 200,
     "earlyInr": null,
     "earlyUsd": null,
     "earlyUntil": "",
@@ -19,8 +19,8 @@
   },
   {
     "category": "IEEE Professional Member",
-    "inr": null,
-    "usd": null,
+    "inr": 7500,
+    "usd": 250,
     "earlyInr": null,
     "earlyUsd": null,
     "earlyUntil": "",
@@ -28,8 +28,8 @@
   },
   {
     "category": "Non-IEEE Professional",
-    "inr": null,
-    "usd": null,
+    "inr": 8500,
+    "usd": 300,
     "earlyInr": null,
     "earlyUsd": null,
     "earlyUntil": "",
@@ -37,8 +37,8 @@
   },
   {
     "category": "Participant / Attendee (no paper presentation)",
-    "inr": null,
-    "usd": null,
+    "inr": 2000,
+    "usd": 100,
     "earlyInr": null,
     "earlyUsd": null,
     "earlyUntil": "",
