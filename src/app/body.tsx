@@ -80,6 +80,9 @@ const LEADERS: { name: string; detail?: string; image?: string }[] = [
   { name: "Dr Fr Jossy P George" },
 ];
 
+/** People shown last under "Conference leadership", in order, from anywhere in the committee sheet. */
+const LEADERS_LAST: { name: string; detail?: string }[] = [{ name: "Dr Rajesh Kanna R", detail: "Organising Chair" }];
+
 const checks = "mt-4 grid gap-2 text-[0.92rem] [&_li]:flex [&_li]:gap-2.5 [&_svg]:mt-1 [&_svg]:size-3.5 [&_svg]:shrink-0 [&_svg]:text-amber";
 
 /** The home page, kept up to date from the sheet while it is open. */
@@ -91,7 +94,13 @@ export default function HomeBody({ lastEdition }: { lastEdition: string | null }
       const p = everyone.find((q) => q.name === name);
       return p ? [{ ...p, image: image ? media(image, "", "c_limit,w_480,f_auto,q_auto") : p.image, detail: detail ?? p.org }] : [];
     }),
-    ...committees[1].people.filter((p) => !LEADERS.some((l) => l.name === p.name)).map((p) => ({ ...p, detail: p.org })),
+    ...committees[1].people
+      .filter((p) => ![...LEADERS, ...LEADERS_LAST].some((l) => l.name === p.name))
+      .map((p) => ({ ...p, detail: p.org })),
+    ...LEADERS_LAST.flatMap(({ name, detail }) => {
+      const p = everyone.find((q) => q.name === name);
+      return p ? [{ ...p, detail: detail ?? p.org }] : [];
+    }),
   ];
   const hasLastEdition = lastEdition !== null;
 
