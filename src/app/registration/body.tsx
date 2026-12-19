@@ -3,19 +3,11 @@
 import Link from "next/link";
 import { btn, DataTable, Ext, Page, s, Title } from "@/components/blocks";
 import { useSite } from "@/components/LiveContent";
+import { FEES } from "@/content/fees";
 
-// Fees are hard-coded below for now; payment details and the refund policy still come from Settings in the sheet.
+// Fees are hard-coded in src/content/fees.ts for now; payment details and the refund policy still come from Settings in the sheet.
 const inr = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
-
-/** Registration fees for ICONICA 2027. INR fees marked gst have GST added on top. */
-const FEES: { category: string; inr: number; gst: boolean; usd: number }[] = [
-  { category: "IEEE Student Member", inr: 7000, gst: true, usd: 150 },
-  { category: "Non-IEEE Student", inr: 8000, gst: true, usd: 200 },
-  { category: "IEEE Professional Member", inr: 7500, gst: true, usd: 250 },
-  { category: "Non-IEEE Professional", inr: 8500, gst: true, usd: 300 },
-  { category: "Participant / Attendee (no paper)", inr: 2000, gst: false, usd: 100 },
-];
 
 /** The page itself, kept up to date from the sheet while it is open. */
 export default function RegistrationBody() {

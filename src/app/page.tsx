@@ -1,5 +1,6 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import { FEES } from "@/content/fees";
 import { conference, setting, tracks } from "@/content/site";
 import { abs, jsonLd, shareImage, siteDescription } from "@/lib/seo";
 import HomeBody from "./body";
@@ -31,9 +32,27 @@ const eventData = {
       addressCountry: "IN",
     },
   },
+  // One offer per registration category and currency. Indian fees are before GST.
+  offers: FEES.flatMap((f) =>
+    (
+      [
+        ["INR", f.inr, !f.gst],
+        ["USD", f.usd, true],
+      ] as const
+    ).map(([currency, price, taxIncluded]) => ({
+      "@type": "Offer",
+      name: `${f.category} (${currency === "INR" ? "Indian delegates" : "international delegates"})`,
+      category: f.category,
+      url: abs("/registration/"),
+      price,
+      priceCurrency: currency,
+      priceSpecification: { "@type": "PriceSpecification", price, priceCurrency: currency, valueAddedTaxIncluded: taxIncluded },
+    })),
+  ),
   organizer: {
     "@type": "Organization",
     name: `${conference.organisers}, CHRIST (Deemed to be University)`,
+    url: abs("/"),
     parentOrganization: { "@id": abs("/#organizer") },
   },
   about: tracks,
