@@ -245,6 +245,7 @@ export default function HomeBody({ lastEdition }: { lastEdition: string | null }
                   src: media(p.logo, "partners"),
                   alt: p.name,
                   text: p.type === "Organiser" ? conference.organisers : p.name,
+                  cis: p.type === "Technical co-sponsor",
                 }))
                 .map((p) => (
                 <li key={p.name + p.alt}>
@@ -253,7 +254,19 @@ export default function HomeBody({ lastEdition }: { lastEdition: string | null }
                       <CardDescription className={label}>{p.name}</CardDescription>
                     </CardHeader>
                     <CardContent className="grid place-items-center">
-                      <img src={p.src} alt={p.alt} height={60} className="h-[60px] w-auto" />
+                      {p.cis ? (
+                        <div className="flex items-center gap-4">
+                          <img src={p.src} alt="IEEE" height={60} className="h-[60px] w-auto" />
+                          <img
+                            src={media("/images/ieee-cis-logo.png")}
+                            alt="IEEE Computational Intelligence Society"
+                            height={56}
+                            className="hidden h-14 w-auto border-l pl-4 max-[1023px]:block"
+                          />
+                        </div>
+                      ) : (
+                        <img src={p.src} alt={p.alt} height={60} className="h-[60px] w-auto" />
+                      )}
                       {p.text ? <p className="mt-4 text-center text-[0.84rem] leading-snug text-muted-foreground">
                           {p.text}
                         </p> : null}
